@@ -18,8 +18,20 @@ import {
   SidebarTrigger,
 } from "@/components/ui/sidebar"
 import Link from "next/link"
+import { Input } from "@/components/ui/input"
+import { useEffect, useRef, useState } from "react"
 
 export default function NewIonPage() {
+  const [workflowName, setWorkflowName] = useState("New Workflow")
+  const [isEditingName, setIsEditingName] = useState(false)
+  const nameInputRef = useRef<HTMLInputElement | null>(null)
+
+  useEffect(() => {
+    if (isEditingName && nameInputRef.current) {
+      nameInputRef.current.focus()
+      nameInputRef.current.select()
+    }
+  }, [isEditingName])
 
   return (
     <SidebarProvider>
@@ -42,7 +54,29 @@ export default function NewIonPage() {
                   </BreadcrumbItem>
                   <BreadcrumbSeparator className="hidden md:block" />
                   <BreadcrumbItem>
-                    <BreadcrumbPage>New Workflow</BreadcrumbPage>
+                    <BreadcrumbPage>
+                      {isEditingName ? (
+                        <Input
+                          ref={nameInputRef}
+                          value={workflowName}
+                          onChange={(e) => setWorkflowName(e.target.value)}
+                          onBlur={() => setIsEditingName(false)}
+                          onKeyDown={(e) => {
+                            if (e.key === "Enter") setIsEditingName(false)
+                            if (e.key === "Escape") setIsEditingName(false)
+                          }}
+                          className="h-7 w-[14rem] px-2 py-1 text-sm"
+                        />
+                      ) : (
+                        <span
+                          className="cursor-text"
+                          onClick={() => setIsEditingName(true)}
+                          title="Click to rename"
+                        >
+                          {workflowName || "Untitled"}
+                        </span>
+                      )}
+                    </BreadcrumbPage>
                   </BreadcrumbItem>
                 </BreadcrumbList>
               </Breadcrumb>
