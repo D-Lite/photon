@@ -8,6 +8,13 @@
       "when": 1757613284533,
       "tag": "0000_absent_oracle",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1757613866994,
+      "tag": "0001_clean_power_man",
+      "breakpoints": true
     }
   ]
 }

@@ -1,0 +1,1 @@
+CREATE INDEX "team_owner_id_idx" ON "team" USING btree ("owner_id");
