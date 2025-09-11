@@ -3,8 +3,15 @@ import { username } from 'better-auth/plugins';
 import { Pool } from 'pg';
 import { InjectQueue } from '@nestjs/bullmq';
 import { Queue } from 'bullmq';
+import { Injectable } from '@nestjs/common';
+require("dotenv").config();
+
 
 const databaseUrl = process.env.DATABASE_URL ?? '';
+console.log('databaseUrl', process.env.DATABASE_URL as string);
+if (!databaseUrl) {
+  throw new Error('DATABASE_URL environment variable is required');
+}
 
 let mailQueue: Queue | null = null;
 export const setMailQueue = (queue: Queue) => {
@@ -16,6 +23,10 @@ export const auth: ReturnType<typeof betterAuth> = betterAuth({
     connectionString: databaseUrl as string,
     ssl: databaseUrl.includes('sslmode=require') ? { rejectUnauthorized: false } : undefined,
   }),
+  trustedOrigins: (process.env.TRUSTED_ORIGINS ?? 'http://localhost:3000,http://localhost:3001')
+    .split(',')
+    .map((s) => s.trim())
+    .filter(Boolean),
   emailAndPassword: {
     enabled: true,
     requireEmailVerification: true,
