@@ -5,8 +5,12 @@
   "main": "index.js",
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1",
+    "dev": "pnpm -r --parallel --filter ui --filter @photon/be run dev",
     "dev:ui": "pnpm --filter ui run dev",
-    "build:ui": "pnpm --filter ui run build"
+    "build:ui": "pnpm --filter ui run build",
+    "dev:be": "pnpm --filter @photon/be run start:dev",
+    "build:be": "pnpm --filter @photon/be run build",
+    "start:be": "pnpm --filter @photon/be run start"
   },
   "keywords": [],
   "author": "Joshua Omobola <Omobolathejoshua@gmail.com> (https://koha.wtf)",
